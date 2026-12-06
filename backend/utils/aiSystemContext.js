@@ -79,3 +79,42 @@ export const formatAiSystemContext = (context) => {
 
   return parts.join("\n");
 };
+
+export const normalizeAiLocation = (value) =>
+  typeof value === "string"
+    ? value
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+    : "";
+
+export const findMentionedAiLocation = (message, locations = []) => {
+  if (typeof message !== "string") return null;
+
+  const normalizedMessage = normalizeAiLocation(message);
+  const candidates = locations
+    .map((location) =>
+      typeof location === "string" ? location : location?.name
+    )
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length);
+
+  for (const candidate of candidates) {
+    const normalizedCandidate = normalizeAiLocation(candidate);
+    if (
+      normalizedCandidate &&
+      new RegExp(`(^|\\s)${normalizedCandidate.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|\\s)`).test(normalizedMessage)
+    ) {
+      return candidate;
+    }
+  }
+
+  return null;
+};
+
+export const aiLocationMatches = (value, location) => {
+  if (!location) return true;
+  return normalizeAiLocation(value) === normalizeAiLocation(location);
+};
