@@ -118,7 +118,7 @@ const getBrandingAndSettings = async () => {
 const sendWelcomeEmail = async (admin, tempPassword) => {
   try {
     const { branding, settings } = await getBrandingAndSettings();
-    await emailService.adminInvited(
+    emailService.adminInvited(
       admin,
       {
         inviter: { firstName: "System" },
@@ -127,7 +127,7 @@ const sendWelcomeEmail = async (admin, tempPassword) => {
         settings,
       }
     );
-    ok(`Welcome email sent to ${maskEmail(admin.email)}`);
+    ok(`Welcome email queued for ${maskEmail(admin.email)}`);
   } catch (e) {
     warn(`Welcome email failed: ${e.message}`);
   }

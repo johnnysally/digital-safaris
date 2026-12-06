@@ -116,16 +116,12 @@ const confirmTopUp = asyncHandler(async (req, res) => {
     await payment.save();
 
     const { branding, settings } = await getContext();
-    try {
-      await emailService.walletToppedUp(req.customer, {
-        amount: `KES ${payment.amount}`,
-        balance: `KES ${wallet.balance}`,
-        branding,
-        settings,
-      });
-    } catch (err) {
-      logger.error("Wallet topped up email failed", { error: err.message });
-    }
+    emailService.walletToppedUp(req.customer, {
+      amount: `KES ${payment.amount}`,
+      balance: `KES ${wallet.balance}`,
+      branding,
+      settings,
+    });
   }
 
   res

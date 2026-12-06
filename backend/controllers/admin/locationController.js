@@ -9,7 +9,6 @@ const flushAiContext = async () => {
   try {
     await cacheService.deleteCachePattern("ai:context:*");
   } catch {
-    /* silent */
   }
 };
 

@@ -69,10 +69,6 @@ const fmtMoney = (amount, currency = "KES") => {
   return `${currency} ${n.toLocaleString("en-KE", { maximumFractionDigits: 2 })}`;
 };
 
-// ══════════════════════════════════════════════════════════════
-// CUSTOMER — AUTH & ACCOUNT
-// ══════════════════════════════════════════════════════════════
-
 const welcomeCustomer = (recipient, payload = {}) => {
   const ctx = resolveContext(payload);
   const body = `
@@ -202,10 +198,6 @@ const accountDeleted = (recipient, payload = {}) => {
     preheader: `Your account has been deleted.`,
   });
 };
-
-// ══════════════════════════════════════════════════════════════
-// CUSTOMER — BOOKING LIFECYCLE
-// ══════════════════════════════════════════════════════════════
 
 const bookingConfirmation = (recipient, payload = {}) => {
   const ctx = resolveContext(payload);
@@ -422,10 +414,6 @@ const roomAssigned = (recipient, payload = {}) => {
   });
 };
 
-// ══════════════════════════════════════════════════════════════
-// CUSTOMER — ORDER LIFECYCLE
-// ══════════════════════════════════════════════════════════════
-
 const orderConfirmation = (recipient, payload = {}) => {
   const ctx = resolveContext(payload);
   const { order } = payload;
@@ -564,10 +552,6 @@ const deliveryReceipt = (recipient, payload = {}) => {
   });
 };
 
-// ══════════════════════════════════════════════════════════════
-// CUSTOMER — DINE-IN
-// ══════════════════════════════════════════════════════════════
-
 const dineInBookingConfirmation = (recipient, payload = {}) => {
   const ctx = resolveContext(payload);
   const { booking, restaurant } = payload;
@@ -677,10 +661,6 @@ const pickupCompleted = (recipient, payload = {}) => {
     preheader: `Thanks for your order.`,
   });
 };
-
-// ══════════════════════════════════════════════════════════════
-// CUSTOMER — TRIP LIFECYCLE
-// ══════════════════════════════════════════════════════════════
 
 const tripBookingConfirmation = (recipient, payload = {}) => {
   const ctx = resolveContext(payload);
@@ -800,10 +780,6 @@ const tripCancelled = (recipient, payload = {}) => {
   });
 };
 
-// ══════════════════════════════════════════════════════════════
-// CUSTOMER — PAYMENTS & WALLET
-// ══════════════════════════════════════════════════════════════
-
 const paymentReceived = (recipient, payload = {}) => {
   const ctx = resolveContext(payload);
   const { payment } = payload;
@@ -899,10 +875,6 @@ const payoutToWallet = (recipient, payload = {}) => {
     preheader: `Payout of ${amount} received.`,
   });
 };
-
-// ══════════════════════════════════════════════════════════════
-// PARTNER — APPLICATION & APPROVAL
-// ══════════════════════════════════════════════════════════════
 
 const partnerApplicationReceived = (recipient, payload = {}) => {
   const ctx = resolveContext(payload);
@@ -1086,10 +1058,6 @@ const roomApproved = (recipient, payload = {}) => {
     preheader: `Your room is live.`,
   });
 };
-
-// ══════════════════════════════════════════════════════════════
-// PARTNER — TRANSACTIONAL NOTIFICATIONS
-// ══════════════════════════════════════════════════════════════
 
 const newBookingReceived = (recipient, payload = {}) => {
   const ctx = resolveContext(payload);
@@ -1354,10 +1322,6 @@ const reviewReceived = (recipient, payload = {}) => {
     preheader: `New ${review.rating}-star review received.`,
   });
 };
-
-// ══════════════════════════════════════════════════════════════
-// ADMIN — OPERATIONAL
-// ══════════════════════════════════════════════════════════════
 
 const adminNewPartnerApplication = (recipient, payload = {}) => {
   const ctx = resolveContext(payload);
@@ -1667,10 +1631,6 @@ const adminAccountSuspended = (recipient, payload = {}) => {
   });
 };
 
-// ══════════════════════════════════════════════════════════════
-// MARKETING / LIFECYCLE
-// ══════════════════════════════════════════════════════════════
-
 const welcomeSeriesDay0 = (recipient, payload = {}) => {
   const ctx = resolveContext(payload);
   const body = `
@@ -1920,10 +1880,6 @@ const newsletter = (recipient, payload = {}) => {
   });
 };
 
-// ══════════════════════════════════════════════════════════════
-// SECURITY / OTP
-// ══════════════════════════════════════════════════════════════
-
 const twoFactorCode = (recipient, payload = {}) => {
   const ctx = resolveContext(payload);
   const body = `
@@ -2046,10 +2002,6 @@ const changeContactOTP = (recipient, payload = {}) => {
     preheader: `Your ${payload.type} change code: ${payload.otp}`,
   });
 };
-
-// ══════════════════════════════════════════════════════════════
-// EXPORTS — order preserved from original
-// ══════════════════════════════════════════════════════════════
 
 export {
   welcomeCustomer,

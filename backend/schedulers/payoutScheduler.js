@@ -22,7 +22,6 @@ const processWallet = async (wallet, partnerType, settings) => {
   if (!wallet || wallet.balance <= 0) return null;
   if (wallet.balance < (wallet.minimumPayout || settings.minAmount)) return null;
 
-  // Idempotency guard: don't create a second pending payout for the same wallet
   const existing = await Payout.findOne({
     partner: wallet.partner,
     partnerType,

@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, KeyboardAvoidingView, Platform,
-  Pressable,
+  Pressable, TextInput,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useForm, Controller } from 'react-hook-form';
@@ -35,6 +35,13 @@ type FormValues = yup.InferType<typeof schema>;
 export default function Register({ navigation }: any) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+
+  // Refs for chaining "Next" between fields
+  const lastNameRef = useRef<TextInput>(null);
+  const emailRef = useRef<TextInput>(null);
+  const phoneRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInput>(null);
+  const townRef = useRef<TextInput>(null);
 
   const { control, handleSubmit, formState: { errors, isSubmitting } } =
     useForm<FormValues>({
@@ -71,14 +78,16 @@ export default function Register({ navigation }: any) {
   };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
+    <SafeAreaView style={styles.safe} edges={['top']}>
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1 }}
       >
         <ScrollView
           contentContainerStyle={styles.scroll}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+          automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'}
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.card}>
@@ -107,6 +116,9 @@ export default function Register({ navigation }: any) {
                       label="First name"
                       placeholder="Amina"
                       autoCapitalize="words"
+                      returnKeyType="next"
+                      blurOnSubmit={false}
+                      onSubmitEditing={() => lastNameRef.current?.focus()}
                       value={value}
                       onChangeText={onChange}
                       onBlur={onBlur}
@@ -121,9 +133,13 @@ export default function Register({ navigation }: any) {
                   name="lastName"
                   render={({ field: { onChange, onBlur, value } }) => (
                     <Input
+                      ref={lastNameRef}
                       label="Last name"
                       placeholder="Wanjiku"
                       autoCapitalize="words"
+                      returnKeyType="next"
+                      blurOnSubmit={false}
+                      onSubmitEditing={() => emailRef.current?.focus()}
                       value={value}
                       onChangeText={onChange}
                       onBlur={onBlur}
@@ -139,11 +155,15 @@ export default function Register({ navigation }: any) {
               name="email"
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input
+                  ref={emailRef}
                   label="Email"
                   placeholder="you@example.com"
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoComplete="email"
+                  returnKeyType="next"
+                  blurOnSubmit={false}
+                  onSubmitEditing={() => phoneRef.current?.focus()}
                   leftIcon={
                     <Ionicons
                       name="mail-outline"
@@ -164,9 +184,13 @@ export default function Register({ navigation }: any) {
               name="phone"
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input
+                  ref={phoneRef}
                   label="Phone"
                   placeholder="254712345678"
                   keyboardType="phone-pad"
+                  returnKeyType="next"
+                  blurOnSubmit={false}
+                  onSubmitEditing={() => passwordRef.current?.focus()}
                   leftIcon={
                     <Ionicons
                       name="call-outline"
@@ -188,10 +212,14 @@ export default function Register({ navigation }: any) {
               name="password"
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input
+                  ref={passwordRef}
                   label="Password"
                   placeholder="••••••••"
                   secureTextEntry={!showPassword}
                   autoComplete="new-password"
+                  returnKeyType="next"
+                  blurOnSubmit={false}
+                  onSubmitEditing={() => townRef.current?.focus()}
                   leftIcon={
                     <Ionicons
                       name="lock-closed-outline"
@@ -225,8 +253,11 @@ export default function Register({ navigation }: any) {
               name="town"
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input
+                  ref={townRef}
                   label="Town (optional)"
                   placeholder="e.g. Nairobi"
+                  returnKeyType="done"
+                  onSubmitEditing={handleSubmit(onSubmit)}
                   leftIcon={
                     <Ionicons
                       name="location-outline"
@@ -268,7 +299,12 @@ export default function Register({ navigation }: any) {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
-  scroll: { flexGrow: 1, padding: spacing.lg, justifyContent: 'center' },
+  scroll: {
+    flexGrow: 1,
+    padding: spacing.lg,
+    paddingBottom: spacing['3xl'],
+    // NOTE: no justifyContent: 'center' — it fights auto-scroll when keyboard opens
+  },
   card: {
     backgroundColor: colors.surface,
     borderRadius: radius.xl,

@@ -153,7 +153,7 @@ const pickedUp = asyncHandler(async (req, res) => {
 
   if (job.customer) {
     const { branding, settings } = await getContext();
-    await emailService.orderOutForDelivery(job.customer, {
+    emailService.orderOutForDelivery(job.customer, {
       order,
       driver: req.partner,
       branding,
@@ -205,7 +205,7 @@ const delivered = asyncHandler(async (req, res) => {
 
   if (job.customer) {
     const { branding, settings } = await getContext();
-    await emailService.orderDelivered(job.customer, {
+    emailService.orderDelivered(job.customer, {
       order,
       branding,
       settings,

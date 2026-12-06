@@ -132,10 +132,6 @@ export function buildEmailText(lines = []) {
   return lines.filter(Boolean).join("\n");
 }
 
-// ──────────────────────────────────────────────────────────────
-// Reusable HTML fragments for templates
-// ──────────────────────────────────────────────────────────────
-
 export function heading(text, { color = "#111827", size = 24 } = {}) {
   return `<h1 class="h1" style="margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:${size}px;line-height:1.25;font-weight:700;color:${color};letter-spacing:-0.3px;">${text}</h1>`;
 }

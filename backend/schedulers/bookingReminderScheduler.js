@@ -23,7 +23,7 @@ const runBookingReminderJob = async () => {
     const checkIn = new Date(b.checkIn).getTime();
 
     if (withinWindow(checkIn, now + 23 * HOUR, now + 25 * HOUR)) {
-      await emailService.bookingReminder24h(b.customer, { booking: b, property: b.property });
+      emailService.bookingReminder24h(b.customer, { booking: b, property: b.property });
       await smsService.bookingReminder24h(b.customer, {
         reference: b.reference,
         property: b.property.name,
@@ -31,7 +31,7 @@ const runBookingReminderJob = async () => {
     }
 
     if (withinWindow(checkIn, now + 1 * HOUR, now + 3 * HOUR)) {
-      await emailService.bookingReminder2h(b.customer, { booking: b, property: b.property });
+      emailService.bookingReminder2h(b.customer, { booking: b, property: b.property });
       await smsService.bookingReminder2h(b.customer, {
         reference: b.reference,
         property: b.property.name,
@@ -48,7 +48,7 @@ const runBookingReminderJob = async () => {
     const scheduled = new Date(b.scheduledAt).getTime();
 
     if (withinWindow(scheduled, now + 1 * HOUR, now + 3 * HOUR)) {
-      await emailService.dineInReminder(b.customer, { booking: b, restaurant: b.restaurant });
+      emailService.dineInReminder(b.customer, { booking: b, restaurant: b.restaurant });
       await smsService.dineInReminder(b.customer, {
         reference: b.reference,
         restaurant: b.restaurant.name,

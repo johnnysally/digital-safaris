@@ -279,18 +279,13 @@ const create = asyncHandler(async (req, res) => {
       items: order.items.length,
     });
   } catch {
-    /* socket optional */
   }
 
-  try {
-    await emailService.orderConfirmation(req.customer, {
-      order,
-      branding,
-      settings,
-    });
-  } catch (err) {
-    logger.error("Order confirmation email failed", { error: err.message });
-  }
+  emailService.orderConfirmation(req.customer, {
+    order,
+    branding,
+    settings,
+  });
 
   try {
     await smsService.orderConfirmation(req.customer, {
@@ -307,7 +302,7 @@ const create = asyncHandler(async (req, res) => {
       .lean();
 
     if (partner?.email) {
-      await emailService.newOrderReceived(partner, {
+      emailService.newOrderReceived(partner, {
         order,
         customer: req.customer,
         branding,
@@ -400,7 +395,6 @@ const cancel = asyncHandler(async (req, res) => {
   order.cancellationReason = reason || "Customer requested";
   await order.save();
 
-  // Refund wallet-paid orders (mirrors booking refund-on-cancel)
   if (order.paymentStatus === "paid" && order.paymentReference) {
     const payment = await CustomerPayment.findOne({
       reference: order.paymentReference,
@@ -431,7 +425,6 @@ const cancel = asyncHandler(async (req, res) => {
           order.paymentStatus = "refunded";
           await order.save();
 
-          // Reverse commission + restaurant wallet credit
           await Commission.findOneAndUpdate(
             { order: order._id },
             { status: "refunded" }
@@ -472,20 +465,15 @@ const cancel = asyncHandler(async (req, res) => {
       reference: order.reference,
     });
   } catch {
-    /* socket optional */
   }
 
   const { branding, settings } = await getContext();
-  try {
-    await emailService.orderCancelled(req.customer, {
-      order,
-      reason,
-      branding,
-      settings,
-    });
-  } catch (err) {
-    logger.error("Order cancellation email failed", { error: err.message });
-  }
+  emailService.orderCancelled(req.customer, {
+    order,
+    reason,
+    branding,
+    settings,
+  });
   try {
     await smsService.orderCancelled(req.customer, {
       reference: order.reference,
@@ -505,7 +493,6 @@ const reorder = asyncHandler(async (req, res) => {
   });
   if (!original) throw new ApiError(404, "Order not found");
 
-  // Build a fresh quote from the original items (prices may have changed)
   req.body = {
     restaurantId: original.restaurant,
     items: original.items.map((i) => ({

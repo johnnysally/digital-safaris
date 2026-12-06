@@ -55,7 +55,7 @@ const create = asyncHandler(async (req, res) => {
   });
 
   const { branding, settings } = await getContext();
-  await emailService.adminInvited(admin, {
+  emailService.adminInvited(admin, {
     inviter: req.admin,
     tempPassword,
     branding,
@@ -82,7 +82,7 @@ const changeRole = asyncHandler(async (req, res) => {
   await admin.save();
 
   const { branding, settings } = await getContext();
-  await emailService.adminRoleChanged(admin, { oldRole, newRole: role.name, branding, settings });
+  emailService.adminRoleChanged(admin, { oldRole, newRole: role.name, branding, settings });
 
   res.status(200).json(new ApiResponse(200, admin, "Role changed"));
 });
@@ -95,7 +95,7 @@ const suspend = asyncHandler(async (req, res) => {
   await admin.save();
 
   const { branding, settings } = await getContext();
-  await emailService.adminAccountSuspended(admin, {
+  emailService.adminAccountSuspended(admin, {
     reason: req.body.reason || "Policy violation",
     branding,
     settings,

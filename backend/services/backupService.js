@@ -62,33 +62,21 @@ const buildDump = async () => {
 
 const notifyAdmins = async (type, payload) => {
   const settings = await getBackupSettings();
-  if (!settings.notifyEmail) return { sent: 0, failures: [] };
+  if (!settings.notifyEmail) return { queued: 0 };
 
   const admins = await Admin.find({ status: "active", isDeleted: false }).select(
     "firstName lastName email"
   );
 
-  const failures = [];
-  let sent = 0;
-
   for (const admin of admins) {
-    try {
-      if (type === "completed") {
-        await emailService.adminBackupCompleted(admin, { backup: payload.backup });
-      } else {
-        await emailService.adminBackupFailed(admin, { reason: payload.reason });
-      }
-      sent++;
-    } catch (err) {
-      failures.push({ email: admin.email, error: err.message });
-      logger.error("Backup notification failed", {
-        admin: admin.email,
-        error: err.message,
-      });
+    if (type === "completed") {
+      emailService.adminBackupCompleted(admin, { backup: payload.backup });
+    } else {
+      emailService.adminBackupFailed(admin, { reason: payload.reason });
     }
   }
 
-  return { sent, failures };
+  return { queued: admins.length };
 };
 
 const createBackup = async ({ type = "manual", adminId = null } = {}) => {
@@ -209,33 +197,13 @@ const emailBackup = async (filename) => {
   }
 
   const size = fs.statSync(filepath).size;
-  const failures = [];
-  let sent = 0;
-
   for (const admin of admins) {
-    try {
-      await emailService.adminBackupCompleted(admin, {
-        backup: { filename, size },
-      });
-      sent++;
-    } catch (err) {
-      failures.push({ email: admin.email, error: err.message });
-      logger.error("Backup email failed", {
-        admin: admin.email,
-        error: err.message,
-      });
-    }
+    emailService.adminBackupCompleted(admin, {
+      backup: { filename, size },
+    });
   }
 
-  if (sent === 0) {
-    return {
-      success: false,
-      error: "All admin notifications failed",
-      failures,
-    };
-  }
-
-  return { success: true, sent, failures };
+  return { success: true, queued: admins.length };
 };
 
 const deleteBackup = async (filename) => {

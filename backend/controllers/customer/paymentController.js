@@ -277,18 +277,16 @@ const confirm = asyncHandler(async (req, res) => {
     const customer = await Customer.findById(payment.customer);
     if (customer) {
       const { branding, settings } = await getContext();
-      try {
-        await emailService.paymentReceived(customer, {
-          payment: {
-            amount: payment.amount,
-            reference: payment.reference,
-            method: "M-Pesa",
-            currency: payment.currency || "KES",
-          },
-          branding,
-          settings,
-        });
-      } catch {}
+      emailService.paymentReceived(customer, {
+        payment: {
+          amount: payment.amount,
+          reference: payment.reference,
+          method: "M-Pesa",
+          currency: payment.currency || "KES",
+        },
+        branding,
+        settings,
+      });
     }
 
     return res

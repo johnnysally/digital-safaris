@@ -1,6 +1,3 @@
-# ─────────────────────────────────────────
-# DEPENDENCIES
-# ─────────────────────────────────────────
 node_modules/
 .pnp
 .pnp.js
@@ -11,9 +8,6 @@ node_modules/
 .yarn/install-state.gz
 jspm_packages/
 
-# ─────────────────────────────────────────
-# ENVIRONMENT
-# ─────────────────────────────────────────
 .env
 .env.local
 .env.development
@@ -25,9 +19,6 @@ jspm_packages/
 *.env
 !.env.example
 
-# ─────────────────────────────────────────
-# BUILD OUTPUT
-# ─────────────────────────────────────────
 dist/
 build/
 out/
@@ -39,9 +30,6 @@ out/
 .temp/
 .tmp/
 
-# ─────────────────────────────────────────
-# LOGS
-# ─────────────────────────────────────────
 logs/
 *.log
 npm-debug.log*
@@ -52,27 +40,18 @@ lerna-debug.log*
 .npm/
 .yarn-integrity
 
-# ─────────────────────────────────────────
-# BACKUPS
-# ─────────────────────────────────────────
 backups/
 *.dump
 *.backup
 *.sql
 *.gz
 
-# ─────────────────────────────────────────
-# TESTING
-# ─────────────────────────────────────────
 coverage/
 .nyc_output/
 *.lcov
 lib-cov/
 .nyc_output/
 
-# ─────────────────────────────────────────
-# EDITOR / IDE
-# ─────────────────────────────────────────
 .vscode/
 !.vscode/extensions.json
 !.vscode/settings.json
@@ -83,9 +62,6 @@ lib-cov/
 *.sublime-workspace
 .history/
 
-# ─────────────────────────────────────────
-# OS FILES
-# ─────────────────────────────────────────
 .DS_Store
 .DS_Store?
 ._*
@@ -95,9 +71,6 @@ ehthumbs.db
 Thumbs.db
 desktop.ini
 
-# ─────────────────────────────────────────
-# CACHE
-# ─────────────────────────────────────────
 .cache/
 .parcel-cache/
 .eslintcache
@@ -105,22 +78,13 @@ desktop.ini
 .node_repl_history
 .pnpm-store/
 
-# ─────────────────────────────────────────
-# TYPESCRIPT
-# ─────────────────────────────────────────
 *.tsbuildinfo
 next-env.d.ts
 
-# ─────────────────────────────────────────
-# VITE
-# ─────────────────────────────────────────
 .vite/
 dist-ssr/
 *.local
 
-# ─────────────────────────────────────────
-# MISC
-# ─────────────────────────────────────────
 .eslintcache
 .node_repl_history
 *.tgz
@@ -128,25 +92,16 @@ dist-ssr/
 *.rar
 *.7z
 
-# ─────────────────────────────────────────
-# FIREBASE
-# ─────────────────────────────────────────
 .firebase/
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
 
-# ─────────────────────────────────────────
-# MONGODB / DB DUMPS
-# ─────────────────────────────────────────
 dump/
 mongodump-*/
 *.bson
 *.metadata.json
 
-# ─────────────────────────────────────────
-# SECRETS / KEYS
-# ─────────────────────────────────────────
 *.pem
 *.key
 *.crt

@@ -79,7 +79,7 @@ const start = asyncHandler(async (req, res) => {
 
   if (trip.customer) {
     const { branding, settings } = await getContext();
-    await emailService.tripStarted(trip.customer, { trip, branding, settings });
+    emailService.tripStarted(trip.customer, { trip, branding, settings });
     await smsService.tripStarted(trip.customer, { reference: trip.reference });
   }
 
@@ -110,7 +110,7 @@ const complete = asyncHandler(async (req, res) => {
 
   if (trip.customer) {
     const { branding, settings } = await getContext();
-    await emailService.tripCompleted(trip.customer, { trip, branding, settings });
+    emailService.tripCompleted(trip.customer, { trip, branding, settings });
     await smsService.tripCompleted(trip.customer, {
       reference: trip.reference,
       fare: `${trip.currency} ${trip.fare}`,
@@ -149,7 +149,7 @@ const cancel = asyncHandler(async (req, res) => {
 
   if (trip.customer) {
     const { branding, settings } = await getContext();
-    await emailService.tripCancelled(trip.customer, {
+    emailService.tripCancelled(trip.customer, {
       trip,
       reason: trip.cancellationReason,
       branding,

@@ -119,7 +119,7 @@ const accept = asyncHandler(async (req, res) => {
 
   if (request.customer) {
     const { branding, settings } = await getContext();
-    await emailService.orderAccepted(request.customer, {
+    emailService.orderAccepted(request.customer, {
       order,
       restaurant: req.partner,
       branding,

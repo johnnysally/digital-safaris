@@ -57,12 +57,15 @@ const email = asyncHandler(async (req, res) => {
     throw new ApiError(500, result.error || "Email failed");
   }
 
-  const message =
-    result.failures && result.failures.length > 0
-      ? `Backup emailed to ${result.sent} admin(s), ${result.failures.length} failed`
-      : "Backup emailed to all admins";
-
-  res.status(200).json(new ApiResponse(200, result, message));
+  res
+    .status(200)
+    .json(
+      new ApiResponse(
+        200,
+        result,
+        `Backup notification queued for ${result.queued} admin(s)`
+      )
+    );
 });
 
 const remove = asyncHandler(async (req, res) => {

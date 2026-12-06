@@ -32,15 +32,7 @@ const submit = asyncHandler(async (req, res) => {
   }).select("firstName lastName email");
 
   for (const admin of admins) {
-    try {
-      await emailService.adminNewContact(admin, {
-        contact,
-        branding,
-        settings,
-      });
-    } catch {
-      /* swallow */
-    }
+    emailService.adminNewContact(admin, { contact, branding, settings });
   }
 
   res

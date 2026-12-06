@@ -343,20 +343,16 @@ const mpesaCallback = asyncHandler(async (req, res) => {
       const customer = await Customer.findById(payment.customer);
       if (customer) {
         const { branding, settings } = await getContext();
-        try {
-          await emailService.paymentReceived(customer, {
-            payment: {
-              amount: payment.amount,
-              reference: payment.reference,
-              method: "M-Pesa",
-              currency: payment.currency || "KES",
-            },
-            branding,
-            settings,
-          });
-        } catch (err) {
-          logger.error("Payment received email failed", { error: err.message });
-        }
+        emailService.paymentReceived(customer, {
+          payment: {
+            amount: payment.amount,
+            reference: payment.reference,
+            method: "M-Pesa",
+            currency: payment.currency || "KES",
+          },
+          branding,
+          settings,
+        });
         try {
           await smsService.paymentReceived(customer, {
             amount: `KES ${payment.amount}`,
@@ -460,20 +456,16 @@ const stripeCallback = asyncHandler(async (req, res) => {
         const customer = await Customer.findById(payment.customer);
         if (customer) {
           const { branding, settings } = await getContext();
-          try {
-            await emailService.paymentReceived(customer, {
-              payment: {
-                amount: payment.amount,
-                reference: payment.reference,
-                method: "Card",
-                currency: (payment.currency || "usd").toUpperCase(),
-              },
-              branding,
-              settings,
-            });
-          } catch (err) {
-            logger.error("Payment received email failed", { error: err.message });
-          }
+          emailService.paymentReceived(customer, {
+            payment: {
+              amount: payment.amount,
+              reference: payment.reference,
+              method: "Card",
+              currency: (payment.currency || "usd").toUpperCase(),
+            },
+            branding,
+            settings,
+          });
         }
       }
     }
@@ -493,20 +485,16 @@ const stripeCallback = asyncHandler(async (req, res) => {
         const customer = await Customer.findById(payment.customer);
         if (customer) {
           const { branding, settings } = await getContext();
-          try {
-            await emailService.paymentFailed(customer, {
-              payment: {
-                amount: payment.amount,
-                reference: payment.reference,
-                currency: (payment.currency || "usd").toUpperCase(),
-              },
-              reason: payment.failureReason,
-              branding,
-              settings,
-            });
-          } catch (err) {
-            logger.error("Payment failed email failed", { error: err.message });
-          }
+          emailService.paymentFailed(customer, {
+            payment: {
+              amount: payment.amount,
+              reference: payment.reference,
+              currency: (payment.currency || "usd").toUpperCase(),
+            },
+            reason: payment.failureReason,
+            branding,
+            settings,
+          });
         }
       }
     }
@@ -550,15 +538,11 @@ const payWithWallet = asyncHandler(async (req, res) => {
   await creditTripIfPaid(payment);
 
   const { branding, settings } = await getContext();
-  try {
-    await emailService.paymentReceived(req.customer, {
-      payment: { amount: numericAmount, reference, method: "Wallet", currency: "KES" },
-      branding,
-      settings,
-    });
-  } catch (err) {
-    logger.error("Payment received email failed", { error: err.message });
-  }
+  emailService.paymentReceived(req.customer, {
+    payment: { amount: numericAmount, reference, method: "Wallet", currency: "KES" },
+    branding,
+    settings,
+  });
 
   res
     .status(200)

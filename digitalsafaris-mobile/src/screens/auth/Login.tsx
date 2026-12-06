@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, KeyboardAvoidingView, Platform,
-  Pressable,
+  Pressable, TextInput,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useForm, Controller } from 'react-hook-form';
@@ -25,6 +25,8 @@ export default function Login({ navigation }: any) {
   const { login } = useAuthStore();
   const [authError, setAuthError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+
+  const passwordRef = useRef<TextInput>(null);
 
   const { control, handleSubmit, formState: { errors, isSubmitting } } =
     useForm<FormValues>({
@@ -53,14 +55,16 @@ export default function Login({ navigation }: any) {
   };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+    <SafeAreaView style={styles.safe} edges={['top']}>
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1 }}
       >
         <ScrollView
           contentContainerStyle={styles.scroll}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+          automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'}
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.hero}>
@@ -94,6 +98,9 @@ export default function Login({ navigation }: any) {
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoComplete="email"
+                  returnKeyType="next"
+                  blurOnSubmit={false}
+                  onSubmitEditing={() => passwordRef.current?.focus()}
                   leftIcon={<Ionicons name="mail-outline" size={16} color={colors.text.muted} />}
                   value={value}
                   onChangeText={onChange}
@@ -108,10 +115,13 @@ export default function Login({ navigation }: any) {
               name="password"
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input
+                  ref={passwordRef}
                   label="Password"
                   placeholder="••••••••"
                   secureTextEntry={!showPassword}
                   autoComplete="password"
+                  returnKeyType="done"
+                  onSubmitEditing={handleSubmit(onSubmit)}
                   leftIcon={<Ionicons name="lock-closed-outline" size={16} color={colors.text.muted} />}
                   rightIcon={
                     <Pressable onPress={() => setShowPassword((v) => !v)} hitSlop={8}>
@@ -161,7 +171,12 @@ export default function Login({ navigation }: any) {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.primary[800] },
-  scroll: { flexGrow: 1, padding: spacing['2xl'], justifyContent: 'center' },
+  scroll: {
+    flexGrow: 1,
+    padding: spacing['2xl'],
+    paddingBottom: spacing['3xl'],
+    // NOTE: no justifyContent: 'center'
+  },
   hero: { marginBottom: spacing['2xl'], gap: spacing.sm },
   heroEyebrow: {
     color: colors.secondary[300],

@@ -2,6 +2,7 @@ import hdmBridge from "../config/hdmBridge.js";
 import brevo from "../config/brevo.js";
 import { env } from "../config/env.js";
 import logger from "../utils/logger.js";
+import fireAndForget from "../utils/fireAndForget.js";
 import * as templates from "../templates/emailTemplates.js";
 
 const sendViaHdm = async ({ to, subject, html, text, attachments }) => {
@@ -43,7 +44,7 @@ const dispatch = async ({ to, subject, html, text, attachments }) => {
   return sendViaHdm({ to, subject, html, text, attachments });
 };
 
-const deliver = async (templateName, recipient, payload = {}) => {
+const deliverEmail = async (templateName, recipient, payload = {}) => {
   const templateFn = templates[templateName];
 
   if (typeof templateFn !== "function") {
@@ -65,35 +66,23 @@ const deliver = async (templateName, recipient, payload = {}) => {
     sizeKb: Math.round(sizeBytes / 1024),
   });
 
-  try {
-    return await dispatch({
-      to: recipient.email,
-      subject: rendered.subject,
-      html: rendered.html,
-      text: rendered.text,
-      attachments: payload.attachments,
-    });
-  } catch (err) {
-    logger.error("Email send failed", {
-      template: templateName,
-      to: recipient.email,
-      error: err.response?.data || err.message,
-    });
-    throw err;
-  }
+  return dispatch({
+    to: recipient.email,
+    subject: rendered.subject,
+    html: rendered.html,
+    text: rendered.text,
+    attachments: payload.attachments,
+  });
 };
 
-const send = (templateName, recipient, payload = {}) => {
-  Promise.resolve()
-    .then(() => deliver(templateName, recipient, payload))
-    .catch((err) => {
-      logger.error("Async email dispatch failed", {
-        template: templateName,
-        to: recipient?.email,
-        error: err?.response?.data || err?.message,
-      });
-    });
-};
+const deliver = (templateName, recipient, payload = {}) =>
+  fireAndForget(() => deliverEmail(templateName, recipient, payload), {
+    task: "Email dispatch failed",
+    template: templateName,
+    to: recipient?.email,
+  });
+
+const send = deliver;
 
 const welcomeCustomer = (recipient, payload = {}) =>
   deliver("welcomeCustomer", recipient, payload);

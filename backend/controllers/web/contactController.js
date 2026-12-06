@@ -5,7 +5,6 @@ import SystemSetting from "../../models/admin/SystemSetting.js";
 import ApiResponse from "../../utils/ApiResponse.js";
 import asyncHandler from "../../utils/asyncHandler.js";
 import * as emailService from "../../services/emailService.js";
-import logger from "../../utils/logger.js";
 
 const getContext = async () => {
   const branding = (await Branding.findOne().lean()) || {};
@@ -37,14 +36,7 @@ const submit = asyncHandler(async (req, res) => {
   );
 
   for (const admin of admins) {
-    try {
-      await emailService.adminNewContact(admin, { contact, branding, settings });
-    } catch (err) {
-      logger.error("Contact notification failed", {
-        admin: admin.email,
-        error: err.message,
-      });
-    }
+    emailService.adminNewContact(admin, { contact, branding, settings });
   }
 
   res.status(200).json({ success: true, id: contact._id });

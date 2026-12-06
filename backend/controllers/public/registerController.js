@@ -87,10 +87,6 @@ const notifyAdminsOfPartnerApplication = async ({
   });
 };
 
-/* ------------------------------------------------------------------ */
-/* Customer                                                            */
-/* ------------------------------------------------------------------ */
-
 const registerCustomer = asyncHandler(async (req, res) => {
   const { firstName, lastName, email, phone, countryCode, password, town } = req.body;
 
@@ -120,15 +116,11 @@ const registerCustomer = asyncHandler(async (req, res) => {
   const { branding, settings } = await getContext();
   const link = buildVerifyUrl(token, settings);
 
-  try {
-    await emailService.emailVerificationLink(customer, {
-      link,
-      branding,
-      settings,
-    });
-  } catch (err) {
-    logger.error("Verification email failed", { email, error: err.message });
-  }
+  emailService.emailVerificationLink(customer, {
+    link,
+    branding,
+    settings,
+  });
 
   res.status(201).json(
     new ApiResponse(
@@ -195,18 +187,11 @@ const resendVerification = asyncHandler(async (req, res) => {
   const { branding, settings } = await getContext();
   const link = buildVerifyUrl(token, settings);
 
-  try {
-    await emailService.emailVerificationLink(customer, {
-      link,
-      branding,
-      settings,
-    });
-  } catch (err) {
-    logger.error("Verification email failed", {
-      email,
-      error: err.message,
-    });
-  }
+  emailService.emailVerificationLink(customer, {
+    link,
+    branding,
+    settings,
+  });
 
   res
     .status(200)
@@ -354,10 +339,6 @@ const verifyPhone = asyncHandler(async (req, res) => {
   res.status(200).json(new ApiResponse(200, null, "Phone verified"));
 });
 
-/* ------------------------------------------------------------------ */
-/* Restaurant partner                                                  */
-/* ------------------------------------------------------------------ */
-
 const registerRestaurant = asyncHandler(async (req, res) => {
   const {
     name, email, phone, countryCode, password,
@@ -421,10 +402,6 @@ const registerRestaurant = asyncHandler(async (req, res) => {
     )
   );
 });
-
-/* ------------------------------------------------------------------ */
-/* Transport partner                                                   */
-/* ------------------------------------------------------------------ */
 
 const registerTransport = asyncHandler(async (req, res) => {
   const {
@@ -494,10 +471,6 @@ const registerTransport = asyncHandler(async (req, res) => {
     )
   );
 });
-
-/* ------------------------------------------------------------------ */
-/* Accommodation partner                                               */
-/* ------------------------------------------------------------------ */
 
 const registerAccommodation = asyncHandler(async (req, res) => {
   const {
